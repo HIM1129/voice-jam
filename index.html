@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Voice Jam</title>
+    <meta name="description" content="Hum a melody, beatbox a beat, loop it. Music made with your voice, in the browser." />
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <h1>Voice<span>Jam</span></h1>
+        <p class="tag">Hum a melody. Beatbox a beat. Loop it. No instruments needed.</p>
+      </header>
+
+      <section id="start-screen" class="card center">
+        <button id="start-btn" class="big primary">🎤 Start jamming</button>
+        <p class="hint">Wear headphones so the loops don't leak back into the mic.</p>
+        <p id="start-error" class="error" hidden></p>
+      </section>
+
+      <main id="studio" hidden>
+        <p id="mic-error" class="error" hidden></p>
+
+        <section class="card" id="input-card">
+          <div class="row spread">
+            <div class="seg" id="mode-seg" role="radiogroup" aria-label="Input mode">
+              <button data-mode="melody" class="on" role="radio" aria-checked="true">🎵 Hum → Melody</button>
+              <button data-mode="drums" role="radio" aria-checked="false">🥁 Beatbox → Drums</button>
+            </div>
+            <div class="meter" title="Mic level"><div id="level"></div></div>
+          </div>
+
+          <div id="melody-panel">
+            <div class="controls">
+              <label>Sound <select id="instrument"></select></label>
+              <label>Key <select id="key-root"></select></label>
+              <label>Scale <select id="scale"></select></label>
+              <label>Octave
+                <select id="octave">
+                  <option value="-12">−1</option>
+                  <option value="0" selected>0</option>
+                  <option value="12">+1</option>
+                </select>
+              </label>
+            </div>
+            <div class="pitch-view">
+              <canvas id="pitch-canvas"></canvas>
+              <div id="note-name">–</div>
+            </div>
+          </div>
+
+          <div id="drums-panel" hidden>
+            <div class="pads">
+              <button class="pad" data-drum="kick"><b>Kick</b><small>"boom" · "b"</small></button>
+              <button class="pad" data-drum="snare"><b>Snare</b><small>"ka" · "pff"</small></button>
+              <button class="pad" data-drum="hat"><b>Hi-hat</b><small>"ts" · "tss"</small></button>
+            </div>
+            <div class="controls">
+              <label class="grow">Sensitivity <input id="sensitivity" type="range" min="1" max="10" value="6" /></label>
+            </div>
+            <details id="calib">
+              <summary>Teach it your beatbox <span id="calib-badge"></span></summary>
+              <p class="hint">Tap a sound, then make it 4 times. Do all three for best results.</p>
+              <div class="row">
+                <button data-calib="kick">Teach kick</button>
+                <button data-calib="snare">Teach snare</button>
+                <button data-calib="hat">Teach hi-hat</button>
+                <button id="calib-reset" class="ghost">Reset</button>
+              </div>
+              <p id="calib-status" class="hint"></p>
+            </details>
+          </div>
+        </section>
+
+        <section class="card" id="loop-card">
+          <div class="row transport">
+            <button id="play-btn" class="primary">▶ Play</button>
+            <label>BPM <input id="bpm" type="number" min="50" max="200" value="90" /></label>
+            <label>Bars
+              <select id="bars">
+                <option>1</option>
+                <option selected>2</option>
+                <option>4</option>
+              </select>
+            </label>
+            <label class="check"><input type="checkbox" id="metronome" checked /> Click</label>
+            <label class="check"><input type="checkbox" id="quantize" checked /> Snap to grid</label>
+          </div>
+          <div id="tracks"></div>
+          <p id="rec-status" class="status"></p>
+        </section>
+
+        <section class="card" id="voice-card">
+          <button id="talk-btn" class="big">🗣 Hold to give a command <kbd>Space</kbd></button>
+          <p id="heard" class="hint">Try "record", "stop", "faster", "drums", "bass", "clear track 2"</p>
+        </section>
+      </main>
+
+      <footer>
+        Keys: <kbd>R</kbd> record · <kbd>P</kbd> play/stop · <kbd>1</kbd>–<kbd>4</kbd> pick track ·
+        <kbd>M</kbd> melody/drums · hold <kbd>Space</kbd> to talk
+      </footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
